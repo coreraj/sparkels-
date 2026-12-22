@@ -1,0 +1,56 @@
+body {
+  --font-heading-family: Georgia, 'Times New Roman', serif;
+  --font-heading-weight: 400;
+}
+.header__heading-link .h2 {
+  color: #571929;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: clamp(1.8rem, 2vw, 3.2rem);
+  overflow-wrap: anywhere;
+}
+.header .header__menu-item { color: rgb(var(--color-foreground)); font-size: 1.5rem; }
+.announcement-bar .announcement-bar__message { font-size: 1.25rem; letter-spacing: .07em; }
+.collection .collection__title, .collection-hero .collection-hero__title { text-align: center; }
+.collection__title .title, .collection-hero .collection-hero__title, .product__title h1 {
+  font-size: clamp(3rem, 3.2vw, 5rem);
+  line-height: 1.12;
+  letter-spacing: -.025em;
+}
+.product-card-wrapper .card__heading {
+  font: 500 clamp(1.5rem, 1.2vw, 1.8rem)/1.35 var(--font-body-family);
+  letter-spacing: .01em;
+}
+.product-card-wrapper .card-information > .price {
+  font-size: 1.5rem;
+  letter-spacing: .01em;
+  margin-top: .5rem;
+}
+.product-card-wrapper .price--on-sale .price-item--sale { color: #821e36; font-weight: 600; }
+.product-card-wrapper .quick-add__submit {
+  min-height: 4.5rem;
+  padding: .8rem;
+  font-size: 1.4rem;
+  letter-spacing: .025em;
+}
+.product-card-wrapper .quick-add__submit:hover {
+  background: rgb(var(--color-secondary-button-text));
+  color: rgb(var(--color-secondary-button));
+}
+.product__info-container .product-form__submit,
+.cart__ctas .cart__checkout-button {
+  min-height: 5.4rem;
+  font-weight: 600;
+  letter-spacing: .05em;
+}
+.product__info-container .product-form__input--pill input[type='radio'] + label {
+  min-width: 4.4rem;
+  min-height: 4.4rem;
+  padding: 1.4rem 1.6rem;
+}
+@media screen and (max-width: 749px) {
+  .header__heading-link .h2 { font-size: 1.8rem; letter-spacing: .055em; }
+  .product-grid.grid { --grid-mobile-horizontal-spacing: 1.2rem; }
+  .product-card-wrapper .card__information { padding: 1.1rem 0; }
+  .product-card-wrapper .quick-add { margin-bottom: .5rem; }
+}

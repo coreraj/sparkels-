@@ -1,0 +1,92 @@
+.occasion {
+  display: grid;
+  grid-template-columns: 42% 58%;
+  background: #501423;
+  color: #fff8ed;
+  isolation: isolate;
+}
+.occasion__media {
+  grid-area: 1 / 2;
+  position: relative;
+  min-height: clamp(42rem, 40vw, 76rem);
+}
+.occasion__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+.occasion__copy {
+  grid-area: 1 / 1;
+  padding: 5rem 2rem;
+  text-align: center;
+  align-self: center;
+  overflow-wrap: anywhere;
+}
+.occasion__copy svg { color: #e3be87; }
+.occasion__copy h2 {
+  margin: 2rem 0 3.6rem;
+  color: inherit;
+  font-size: clamp(4rem, 5.4vw, 10rem);
+  line-height: 1.02;
+  letter-spacing: -.045em;
+}
+.occasion__copy em { display: block; }
+.occasion__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  min-height: 5rem;
+  max-width: 100%;
+  padding: 1rem 2.4rem;
+  background: #fff8ed;
+  color: #501423;
+  text-decoration: none;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.occasion__link span { font: 2.2rem/1 Arial, sans-serif; }
+.occasion__link:hover { background: #f2dbb9; }
+.occasion__link:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+.edit-links {
+  background: #fbf6ef;
+  border-bottom: 1px solid #e9dfd5;
+  overflow-x: auto;
+}
+.edit-links ul {
+  list-style: none;
+  display: flex;
+  width: max-content;
+  margin: auto;
+  padding: .6rem 1rem;
+  align-items: center;
+}
+.edit-links li + li { border-inline-start: 1px solid #ddcabe; }
+.edit-links a {
+  display: block;
+  padding: 1.2rem clamp(1.8rem, 3vw, 5rem);
+  font-size: 1.5rem;
+  line-height: 2.2rem;
+  text-decoration: none;
+  color: #501423;
+}
+.edit-links a:hover { text-decoration: underline; text-underline-offset: .4rem; }
+@media screen and (max-width: 749px) {
+  .occasion { grid-template-columns: 100%; }
+  .occasion__media, .occasion__copy { grid-area: 1 / 1; }
+  .occasion__media { min-height: clamp(44rem, 123vw, 58rem); z-index: -1; }
+  .occasion__copy {
+    padding: 12rem 1.5rem 3.2rem;
+    align-self: end;
+    background: linear-gradient(transparent, rgba(39, 5, 14, .83) 52%, #290711);
+  }
+  .occasion__copy svg { display: none; }
+  .occasion__copy h2 { font-size: clamp(3.6rem, 10vw, 5rem); margin: 0 0 2.2rem; }
+  .occasion__copy em { display: inline; }
+  .occasion__link { font-size: 1.2rem; min-height: 4.6rem; }
+}

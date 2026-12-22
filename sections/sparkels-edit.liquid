@@ -1,0 +1,67 @@
+{{ 'sparkels-edit.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign campaign = section.settings.image
+  assign destination = section.settings.link | default: routes.all_products_collection_url
+  assign categories = section.settings.categories | default: collections
+  assign priority = 'auto'
+  assign loading = 'lazy'
+  if section.index == 1
+    assign priority = 'high'
+    assign loading = 'eager'
+  endif
+-%}
+<div class="occasion">
+  <div class="occasion__media">
+    {%- if campaign != blank -%}
+      {{ campaign | image_url: width: 2000 | image_tag:
+        widths: '480, 720, 960, 1200, 1600, 2000', sizes: '(min-width: 750px) 58vw, 100vw',
+        loading: loading, fetchpriority: priority
+      }}
+    {%- else -%}
+      <img src="{{ 'sparkels-occasion.webp' | asset_url }}" alt="" width="1536" height="1024"
+        loading="{{ loading }}" fetchpriority="{{ priority }}">
+    {%- endif -%}
+  </div>
+  <div class="occasion__copy">
+    <svg viewBox="0 0 128 36" width="128" height="36" fill="none" stroke="currentColor" aria-hidden="true">
+      <path d="M0 23h40m48 0h40M64 31Q48 17 64 2Q80 17 64 31ZM64 31Q45 30 44 11Q60 12 64 31ZM64 31Q83 30 84 11Q68 12 64 31Z"/>
+    </svg>
+    <h2>{{ section.settings.heading | escape }} <em>{{ section.settings.accent | escape }}</em></h2>
+    <a class="occasion__link" href="{{ destination | escape }}">
+      {{ section.settings.label | default: 'Shop the collection' | escape }}
+      <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</div>
+{%- capture links -%}
+  {%- assign shown = 0 -%}
+  {%- for category in categories -%}
+    {%- if category.handle == 'frontpage' or category.handle == 'all' or category.products_count == 0 -%}
+      {%- continue -%}
+    {%- endif -%}
+    <li><a href="{{ category.url }}">{{ category.title | escape }}</a></li>
+    {%- assign shown = shown | plus: 1 -%}
+    {%- if shown == 6 -%}{%- break -%}{%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if links != blank -%}
+  <nav class="edit-links" aria-label="{{ section.settings.navigation | escape }}">
+    <ul role="list">{{ links }}</ul>
+  </nav>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Campaign and collections",
+  "enabled_on": { "templates": ["index"] },
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Campaign photo" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "The occasion" },
+    { "type": "text", "id": "accent", "label": "Italic line", "default": "edit" },
+    { "type": "text", "id": "label", "label": "Button label", "default": "Shop the collection" },
+    { "type": "url", "id": "link", "label": "Button destination" },
+    { "type": "collection_list", "id": "categories", "label": "Collection shortcuts", "limit": 6, "info": "Leave empty to show up to six nonempty collections automatically." },
+    { "type": "text", "id": "navigation", "label": "Accessible navigation label", "default": "Shop by collection" }
+  ],
+  "presets": [{ "name": "Campaign and collections" }]
+}
+{% endschema %}
