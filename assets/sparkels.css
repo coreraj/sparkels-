@@ -2,12 +2,10 @@ body {
   --font-heading-family: Georgia, 'Times New Roman', serif;
   --font-heading-weight: 400;
 }
-.header__heading-link .h2 {
-  color: #571929;
-  text-transform: uppercase;
-  letter-spacing: .12em;
-  font-size: clamp(1.8rem, 2vw, 3.2rem);
-  overflow-wrap: anywhere;
+.sparkle-logo {
+  display: block;
+  width: min(210px, 42vw);
+  mix-blend-mode: multiply;
 }
 .header .header__menu-item { color: rgb(var(--color-foreground)); font-size: 1.5rem; }
 .announcement-bar .announcement-bar__message { font-size: 1.25rem; letter-spacing: .07em; }
@@ -49,7 +47,6 @@ body {
   padding: 1.4rem 1.6rem;
 }
 @media screen and (max-width: 749px) {
-  .header__heading-link .h2 { font-size: 1.8rem; letter-spacing: .055em; }
   .product-grid.grid { --grid-mobile-horizontal-spacing: 1.2rem; }
   .product-card-wrapper .card__information { padding: 1.1rem 0; }
   .product-card-wrapper .quick-add { margin-bottom: .5rem; }
