@@ -317,6 +317,13 @@
       </a>
     </div>
   </header>
+  <form class="sparkle-search" action="{{ routes.search_url }}" method="get" role="search">
+    <input type="search" name="q" aria-label="{{ 'general.search.search' | t | escape }}"
+      placeholder="Search for styles and collections" required>
+    <button type="submit" aria-label="{{ 'general.search.search' | t | escape }}">
+      {{- 'icon-search.svg' | inline_asset_content -}}
+    </button>
+  </form>
 </{{ header_tag }}>
 
 {%- if settings.cart_type == 'notification' -%}
